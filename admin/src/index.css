@@ -1,0 +1,163 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 100% 99%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 252 100% 67%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 252 100% 67%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-md transition-colors;
+}
+
+.sidebar-item.active {
+  @apply bg-primary/10 text-primary;
+}
+
+.sidebar-item:not(.active) {
+  @apply text-muted-foreground hover:bg-secondary hover:text-foreground;
+}
+
+.card-stat {
+  @apply flex flex-col p-6 bg-card rounded-lg border shadow-sm;
+}
+
+.card-stat-icon {
+  @apply p-2 rounded-full bg-primary/10 text-primary mb-4;
+}
+
+.breadcrumb {
+  @apply flex items-center gap-2 text-sm text-muted-foreground mb-4;
+}
+
+.breadcrumb-item {
+  @apply hover:text-foreground transition-colors;
+}
+
+.breadcrumb-separator {
+  @apply text-muted-foreground;
+}
+
+.table-container {
+  @apply w-full overflow-auto rounded-md border;
+}
+
+.table {
+  @apply w-full caption-bottom text-sm;
+}
+
+.table-header {
+  @apply [&_tr]:border-b;
+}
+
+.table-head {
+  @apply h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0;
+}
+
+.table-body {
+  @apply [&_tr:last-child]:border-0;
+}
+
+.table-row {
+  @apply border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted;
+}
+
+.table-cell {
+  @apply p-4 align-middle [&:has([role=checkbox])]:pr-0;
+}
+
+.form-group {
+  @apply space-y-2 mb-4;
+}
+
+.input-search {
+  @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.chart-container {
+  @apply h-64 mt-6;
+}
+
+.chart-bar {
+  @apply bg-primary rounded-t-sm w-8 mx-auto transition-all duration-500 ease-in-out hover:bg-primary/80;
+}
+
+.chart-label {
+  @apply text-xs text-center text-muted-foreground mt-2;
+}
+
+.tab-list {
+  @apply inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground mb-6;
+}
+
+.tab {
+  @apply inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm;
+}
+
+.activity-item {
+  @apply grid grid-cols-3 py-4 border-b last:border-0;
+}
+
+.activity-name {
+  @apply font-medium;
+}
+
+.activity-status {
+  @apply text-sm;
+}
+
+.activity-time {
+  @apply text-sm text-right text-muted-foreground;
+}
+
+.user-avatar {
+  @apply relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full;
+}
+
+.user-avatar-image {
+  @apply aspect-square h-full w-full;
+}
+
+.user-avatar-fallback {
+  @apply flex h-full w-full items-center justify-center rounded-full bg-muted;
+}
+
+.action-buttons {
+  @apply flex items-center gap-2 justify-end;
+}
+
+.action-button {
+  @apply p-2 rounded-md hover:bg-muted transition-colors;
+}
